@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Александр Вербицкий — частная психологическая практика. Пространство для диалога, понимания себя и личных изменений.">
+<title>VERBICKY PSYCHOLOGY | Александр Вербицкий</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#090909;
+  --panel:#11110f;
+  --gold:#c8a65e;
+  --light-gold:#ead6a0;
+  --white:#f4f0e8;
+  --muted:#a9a398;
+  --line:rgba(200,166,94,.25);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Manrope',sans-serif;
+  overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+
+.container{
+  width:min(1160px,90%);
+  margin:auto;
+}
+
+.gold{color:var(--gold)}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(9,9,9,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav{
+  min-height:82px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  letter-spacing:4px;
+  color:var(--light-gold);
+}
+
+.logo small{
+  display:block;
+  font-family:'Manrope',sans-serif;
+  font-size:9px;
+  letter-spacing:5px;
+  text-align:center;
+  margin-top:-3px;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:27px;
+  font-size:12px;
+  color:#d4d0c7;
+}
+
+.nav-links a:hover{color:var(--gold)}
+
+.nav-button,.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#ead6a0,#b18a42);
+  color:#15120c;
+  padding:14px 24px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  border:0;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.nav-button:hover,.button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 30px #c8a65e30;
+}
+
+.menu-toggle{
+  display:none;
+  background:none;
+  border:0;
+  color:var(--gold);
+  font-size:27px;
+  cursor:pointer;
+}
+
+.hero{
+  min-height:690px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:60px;
+  padding-top:70px;
+  padding-bottom:80px;
+}
+
+.eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:25px;
+}
+
+h1,h2,h3{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:500;
+}
+
+.hero h1{
+  font-size:clamp(52px,7vw,86px);
+  line-height:.99;
+  margin-bottom:28px;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero-description{
+  color:var(--muted);
+  line-height:1.9;
+  font-size:14px;
+  max-width:480px;
+  margin-bottom:35px;
+}
+
+.hero-actions{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+.text-link{
+  font-size:12px;
+  color:var(--light-gold);
+  border-bottom:1px solid var(--gold);
+  padding-bottom:5px;
+}
+
+.hero-image{
+  height:560px;
+  position:relative;
+  border:1px solid var(--line);
+  padding:12px;
+}
+
+.hero-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  background:#171510;
+}
+
+.image-label{
+  position:absolute;
+  bottom:30px;
+  left:-25px;
+  background:#11110f;
+  border:1px solid var(--line);
+  padding:18px 25px;
+}
+
+.image-label strong{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  color:var(--light-gold);
+  font-size:23px;
+  font-weight:500;
+}
+
+.image-label span{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+section{padding:110px 0}
+
+.section-heading{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-heading h2{
+  font-size:clamp(40px,6vw,60px);
+  margin-bottom:15px;
+}
+
+.section-heading p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.about{
+  background:#10100e;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:75px;
+  align-items:center;
+}
+
+.about-decoration{
+  min-height:380px;
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+  text-align:center;
+}
+
+.about-decoration div{
+  max-width:340px;
+}
+
+.about-decoration .quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:40px;
+  color:var(--light-gold);
+  line-height:1.2;
+}
+
+.about-text h2{
+  font-size:56px;
+  margin-bottom:25px;
+}
+
+.about-text p{
+  color:var(--muted);
+  line-height:2;
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.service-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:35px 28px;
+  transition:.3s;
+}
+
+.service-card:hover{
+  transform:translateY(-7px);
+  border-color:var(--gold);
+}
+
+.service-number{
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:3px;
+  margin-bottom:35px;
+}
+
+.service-card h3{
+  font-size:30px;
+  margin-bottom:18px;
+  color:var(--light-gold);
+}
+
+.service-card p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+.process{
+  background:#10100e;
+}
+
+.process-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+  text-align:center;
+}
+
+.process-item{
+  padding:20px;
+}
+
+.process-item .number{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--gold);
+  font-size:52px;
+}
+
+.process-item h3{
+  font-size:27px;
+  margin:12px 0;
+}
+
+.process-item p{
+  font-size:12px;
+  line-height:1.9;
+  color:var(--muted);
+}
+
+.prices-grid{
+  max-width:800px;
+  margin:auto;
+  border-top:1px solid var(--line);
+}
+
+.price-row{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding:25px 10px;
+  border-bottom:1px solid var(--line);
+}
+
+.price-row span:first-child{
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;
+}
+
+.price-row span:last-child{
+  color:var(--gold);
+  font-size:13px;
+  align-self:center;
+}
+
+.reviews{
+  background:#10100e;
+}
+
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.review-card{
+  border:1px solid var(--line);
+  background:#0b0b0a;
+  padding:30px;
+}
+
+.stars{
+  color:var(--gold);
+  letter-spacing:4px;
+  margin-bottom:20px;
+}
+
+.review-card p{
+  font-size:13px;
+  line-height:1.9;
+  color:#c4beb2;
+  margin-bottom:25px;
+}
+
+.review-card strong{
+  color:var(--light-gold);
+  font-size:12px;
+}
+
+.review-card small{
+  display:block;
+  margin-top:8px;
+  color:#817c72;
+  font-size:10px;
+}
+
+.review-note{
+  margin-top:25px;
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+}
+
+.contact-info h2{
+  font-size:58px;
+  line-height:1;
+  margin-bottom:25px;
+}
+
+.contact-info p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  margin-bottom:25px;
+}
+
+.contact-detail{
+  padding:17px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+
+.contact-detail span{
+  color:var(--gold);
+  display:block;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+
+.contact-form{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:35px;
+}
+
+.contact-form h3{
+  font-size:34px;
+  color:var(--light-gold);
+  margin-bottom:25px;
+}
+
+.contact-form input,.contact-form textarea{
+  width:100%;
+  background:#090909;
+  color:white;
+  border:1px solid #343027;
+  padding:16px;
+  margin-bottom:15px;
+  outline:none;
+  font-size:12px;
+}
+
+.contact-form input:focus,.contact-form textarea:focus{
+  border-color:var(--gold);
+}
+
+.contact-form textarea{
+  min-height:110px;
+  resize:vertical;
+}
+
+.contact-form button{width:100%}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:35px 0;
+  text-align:center;
+}
+
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;
+  letter-spacing:4px;
+  color:var(--gold);
+}
+
+footer p{
+  font-size:10px;
+  color:#827c70;
+  margin-top:12px;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:.8s;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:850px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:82px;
+    left:0;
+    right:0;
+    background:#10100e;
+    padding:25px;
+    flex-direction:column;
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav-links.open{display:flex}
+  .menu-toggle{display:block}
+  .nav-button{display:none}
+
+  .hero{
+    grid-template-columns:1fr;
+    gap:40px;
+    padding-top:55px;
+  }
+
+  .hero-image{
+    height:470px;
+    max-width:520px;
+    width:100%;
+    margin:auto;
+  }
+
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .services-grid,.reviews-grid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:560px){
+  section{padding:75px 0}
+  .hero{min-height:auto}
+  .hero h1{font-size:57px}
+  .hero-image{height:410px}
+  .services-grid,.reviews-grid,.process-grid{grid-template-columns:1fr}
+  .about-text h2,.contact-info h2{font-size:46px}
+  .price-row span:first-child{font-size:20px}
+  .contact-form{padding:23px}
+  .image-label{left:-8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      VERBICKY
+      <small>PSYCHOLOGY</small>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">Обо мне</a>
+      <a href="#services">Направления</a>
+      <a href="#prices">Услуги</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a href="#contacts" class="nav-button">ЗАПИСАТЬСЯ</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="container hero">
+  <div class="hero-content reveal">
+    <div class="eyebrow">PRIVATE PSYCHOLOGICAL PRACTICE</div>
+
+    <h1>
+      Александр<br>
+      <span>Вербицкий</span>
+    </h1>
+
+    <p class="hero-description">
+      Пространство для открытого диалога,
+      внимательного отношения к себе
+      и поиска собственного пути.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contacts" class="button">ЗАПИСАТЬСЯ НА ВСТРЕЧУ</a>
+      <a href="#about" class="text-link">ПОЗНАКОМИТЬСЯ</a>
+    </div>
+  </div>
+
+  <div class="hero-image reveal">
+    <img src="portrait.jpg"
+         alt="Александр Вербицкий"
+         onerror="this.style.opacity='.15'">
+
+    <div class="image-label">
+      <strong>Александр Вербицкий</strong>
+      <span>PSYCHOLOGY & PRIVATE PRACTICE</span>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-decoration reveal">
+      <div>
+        <div class="eyebrow">INNER WORLD</div>
+        <div class="quote">
+          «Понимание себя — начало перемен»
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      <div class="eyebrow">ABOUT ME</div>
+      <h2>Обо мне</h2>
+
+      <p>
+        Добро пожаловать на страницу частной психологической практики
+        Александра Вербицкого.
+      </p>
+
+      <p>
+        Здесь можно рассказать о профессиональном образовании,
+        специализации, опыте и подходе к психологической работе.
+      </p>
+
+      <p>
+        Главная ценность общения — уважение, внимательность,
+        конфиденциальность и индивидуальный подход.
+      </p>
+
+      <a href="#contacts" class="text-link">СВЯЗАТЬСЯ СО МНОЙ</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="eyebrow">AREAS OF WORK</div>
+      <h2>Направления работы</h2>
+      <p>Темы, которые можно обсудить на индивидуальной консультации.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <div class="service-number">01 / SELF</div>
+        <h3>Самооценка</h3>
+        <p>Отношение к себе, личные границы, уверенность и самопонимание.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-number">02 / RELATIONSHIPS</div>
+        <h3>Отношения</h3>
+        <p>Общение, близость, конфликты и понимание собственных потребностей.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-number">03 / EMOTIONS</div>
+        <h3>Эмоции</h3>
+        <p>Исследование переживаний, эмоциональных реакций и внутренних состояний.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-number">04 / CHANGES</div>
+        <h3>Перемены</h3>
+        <p>Поддержка в период жизненных изменений и поиска новых решений.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-number">05 / PERSONAL</div>
+        <h3>Личное развитие</h3>
+        <p>Цели, ценности, желания и движение к более осознанной жизни.</p>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-number">06 / DIALOGUE</div>
+        <h3>Разговор с собой</h3>
+        <p>Возможность остановиться, разобраться в мыслях и быть услышанным.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="eyebrow">HOW IT WORKS</div>
+      <h2>Как проходит встреча</h2>
+      <p>Простой и понятный процесс записи на консультацию.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-item reveal">
+        <div class="number">01</div>
+        <h3>Знакомство</h3>
+        <p>Вы оставляете заявку и выбираете удобное время.</p>
+      </div>
+
+      <div class="process-item reveal">
+        <div class="number">02</div>
+        <h3>Диалог</h3>
+        <p>Обсуждаем ваш запрос и определяем направление работы.</p>
+      </div>
+
+      <div class="process-item reveal">
+        <div class="number">03</div>
+        <h3>Работа</h3>
+        <p>Продолжаем работу в согласованном формате и темпе.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="eyebrow">CONSULTATIONS</div>
+      <h2>Услуги и стоимость</h2>
+      <p>Условия и стоимость консультаций уточняются при записи.</p>
+    </div>
+
+    <div class="prices-grid reveal">
+      <div class="price-row">
+        <span>Первичная консультация</span>
+        <span>Уточняется</span>
+      </div>
+
+      <div class="price-row">
+        <span>Индивидуальная встреча</span>
+        <span>Уточняется</span>
+      </div>
+
+      <div class="price-row">
+        <span>Онлайн-консультация</span>
+        <span>Уточняется</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="eyebrow">CLIENT FEEDBACK</div>
+      <h2>Отзывы</h2>
+      <p>Мнение и впечатления клиентов о работе со специалистом.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <article class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>
+          Здесь будет размещён настоящий отзыв клиента
+          о консультации и впечатлениях от работы.
+        </p>
+        <strong>Имя клиента</strong>
+        <small>Демонстрационный макет отзыва</small>
+      </article>
+
+      <article class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>
+          Здесь будет размещён настоящий отзыв клиента
+          с разрешения автора.
+        </p>
+        <strong>Имя клиента</strong>
+        <small>Демонстрационный макет отзыва</small>
+      </article>
+
+      <article class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>
+          Этот блок предназначен для публикации
+          реального мнения клиента.
+        </p>
+        <strong>Имя клиента</strong>
+        <small>Демонстрационный макет отзыва</small>
+      </article>
+    </div>
+
+    <div class="review-note">
+      Представленные тексты являются примерами оформления,
+      а не реальными отзывами клиентов.
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">GET IN TOUCH</div>
+      <h2>Давайте начнём <span class="gold">диалог</span></h2>
+
+      <p>
+        Оставьте заявку, чтобы обсудить формат встречи,
+        свободное время и условия консультации.
+      </p>
+
+      <div class="contact-detail">
+        <span>СПЕЦИАЛИСТ</span>
+        Александр Вербицкий
+      </div>
+
+      <div class="contact-detail">
+        <span>ФОРМАТ</span>
+        По предварительной договорённости
+      </div>
+
+      <div class="contact-detail">
+        <span>СВЯЗЬ</span>
+        Через форму записи
+      </div>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm">
+      <h3>Запись на консультацию</h3>
+
+      <input type="text" id="clientName"
+             placeholder="Ваше имя" required>
+
+      <input type="tel" id="clientPhone"
+             placeholder="Номер телефона" required>
+
+      <textarea id="clientMessage"
+                placeholder="Кратко опишите ваш запрос (необязательно)"></textarea>
+
+      <button class="button" type="submit">
+        ОТПРАВИТЬ ЗАЯВКУ
+      </button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-logo">VERBICKY PSYCHOLOGY</div>
+    <p>Александр Вербицкий · Частная психологическая практика</p>
+    <p>© <span id="year"></span> VERBICKY. Все права защищены.</p>
+  </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  menuToggle.textContent =
+    navLinks.classList.contains('open') ? '×' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.textContent = '☰';
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+document.getElementById('contactForm')
+.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const message = document.getElementById('clientMessage').value.trim();
+
+  // УКАЖИ СВОЙ НОМЕР WHATSAPP В МЕЖДУНАРОДНОМ ФОРМАТЕ
+  const whatsappNumber = '77000000000';
+
+  if(whatsappNumber === '77000000000'){
+    alert('Форма готова. Для отправки заявок сначала укажи свой номер WhatsApp в коде.');
+    return;
+  }
+
+  const text = `Здравствуйте! Хочу записаться на консультацию.%0AИмя: ${encodeURIComponent(name)}%0AТелефон: ${encodeURIComponent(phone)}%0AСообщение: ${encodeURIComponent(message)}`;
+
+  window.open(
+    `https://wa.me/${whatsappNumber}?text=${text}`,
+    '_blank'
+  );
+});
+</script>
+
+</body>
+</html>
