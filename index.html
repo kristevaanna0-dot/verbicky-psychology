@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:10;background:#090909ed;border-bottom:1px solid #302719;backdrop-filter:blur(12px)}
 .nav{max-width:1200px;margin:auto;padding:20px 6%;display:flex;align-items:center;justify-content:space-between}
 .logo{font-size:19px;letter-spacing:3px;color:var(--gold);font-weight:bold}
-nav{display:flex;gap:20px;font-size:12px;color:#ddd}
+nav{display:flex;gap:22px;font-size:12px;color:#ddd}
 nav a:hover{color:var(--gold)}
 .menu{display:none;background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 12px}
 .hero{max-width:1200px;margin:auto;padding:85px 6%;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
@@ -24,34 +24,31 @@ h1{font-size:clamp(42px,6vw,76px);line-height:1.08;font-weight:400;margin-bottom
 h1 span{color:var(--gold)}
 .hero p,.intro{color:var(--muted);font-size:17px}
 .hero p{max-width:520px;margin-bottom:32px}
-.btn{display:inline-block;background:var(--gold);color:#111;padding:15px 27px;font-size:12px;letter-spacing:1px;font-weight:bold}
+.btn{display:inline-block;background:var(--gold);color:#111;padding:15px 27px;font-size:12px;letter-spacing:1px;font-weight:bold;transition:.3s}
+.btn:hover{background:#e1c17c;transform:translateY(-2px)}
 .photo{height:550px;background:#17130d;border:1px solid #554326;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 section{padding:85px 6%}
 .inner{max-width:1100px;margin:auto}
 h2{font-size:clamp(30px,4vw,46px);font-weight:400;margin-bottom:25px}
-.about,.process,.reviews{background:#11100e}
+.about,.process{background:#11100e}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .gold-line{width:65px;height:2px;background:var(--gold);margin:28px 0}
 .about-note{border-left:1px solid var(--gold);padding:10px 0 10px 28px;color:#c8c0b3;font-size:18px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
-.card{border:1px solid #332b1e;padding:28px;background:#100f0d}
+.card{border:1px solid #332b1e;padding:28px;background:#100f0d;transition:.3s}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
 .card b{display:block;color:var(--gold);font-size:14px;margin-bottom:12px}
 .card p,.step p{color:var(--muted);font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
 .step-number{font-size:36px;color:var(--gold)}
 .step h3{font-size:19px;font-weight:400;margin:12px 0}
-.review-intro{color:var(--muted);max-width:700px;margin-bottom:35px}
-.review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.review-card{border:1px solid #554326;background:#0b0b0a;padding:25px;transition:.3s}
-.review-card:hover{border-color:var(--gold);transform:translateY(-3px)}
-.stars{color:var(--gold);letter-spacing:3px;font-size:15px}
-.review-card p{color:#d0c9bd;font-size:15px;margin:15px 0}
-.review-author{color:var(--gold);font-size:13px}
-.review-note{font-size:11px;color:#887d6c;margin-top:25px}
 .contact{text-align:center}
 .contact .intro{margin:0 auto 30px}
 footer{border-top:1px solid #302719;padding:28px 6%;text-align:center;color:#81796d;font-size:12px;letter-spacing:1px}
+@media(max-width:850px){
+nav{gap:12px;font-size:10px}
+}
 @media(max-width:760px){
 .nav{padding:17px 5%}
 .menu{display:block}
@@ -62,7 +59,6 @@ nav.open{display:flex}
 .cards{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr;gap:30px}
 .about-grid{grid-template-columns:1fr;gap:30px}
-.review-grid{grid-template-columns:1fr}
 section{padding:65px 6%}
 }
 </style>
@@ -77,7 +73,6 @@ section{padding:65px 6%}
 <a href="#about">ОБО МНЕ</a>
 <a href="#directions">НАПРАВЛЕНИЯ</a>
 <a href="#process">РАБОТА</a>
-<a href="#reviews">ОТЗЫВЫ</a>
 <a href="#contact">КОНТАКТЫ</a>
 </nav>
 </div>
@@ -105,7 +100,9 @@ section{padding:65px 6%}
 <div class="gold-line"></div>
 <p class="intro">Я — Александр Вербицкий. Для меня важны уважение к личности, внимательное отношение к переживаниям и спокойный диалог без осуждения.</p>
 </div>
-<div class="about-note">«Иногда первый шаг к переменам — это возможность честно поговорить о том, что действительно происходит внутри».</div>
+<div class="about-note">
+«Иногда первый шаг к переменам — это возможность честно поговорить о том, что действительно происходит внутри».
+</div>
 </div>
 </section>
 
@@ -130,81 +127,21 @@ section{padding:65px 6%}
 <div class="section-label">ФОРМАТ РАБОТЫ</div>
 <h2>С чего начинается диалог</h2>
 <div class="steps">
-<div class="step"><div class="step-number">01</div><h3>Первое обращение</h3><p>Вы рассказываете, с каким вопросом хотели бы обратиться.</p></div>
-<div class="step"><div class="step-number">02</div><h3>Знакомство</h3><p>Обсуждаем вашу ситуацию и ожидания.</p></div>
-<div class="step"><div class="step-number">03</div><h3>Следующий шаг</h3><p>Определяем возможный формат дальнейшей работы.</p></div>
+<div class="step">
+<div class="step-number">01</div>
+<h3>Первое обращение</h3>
+<p>Вы рассказываете, с каким вопросом хотели бы обратиться.</p>
 </div>
+<div class="step">
+<div class="step-number">02</div>
+<h3>Знакомство</h3>
+<p>Обсуждаем вашу ситуацию и ожидания.</p>
 </div>
-</section>
-
-<section class="reviews" id="reviews">
-<div class="inner">
-<div class="section-label">ОТЗЫВЫ</div>
-<h2>Что говорят клиенты</h2>
-<p class="review-intro">Примеры оформления отзывов. Замените их реальными отзывами клиентов перед публикацией.</p>
-
-<div class="review-grid">
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>«Очень приятное общение. Чувствуется внимательное отношение и желание помочь разобраться в ситуации».</p>
-<div class="review-author">Клиент · демонстрационный пример</div>
+<div class="step">
+<div class="step-number">03</div>
+<h3>Следующий шаг</h3>
+<p>Определяем возможный формат дальнейшей работы.</p>
 </div>
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>«Спасибо за поддержку и спокойную атмосферу. Было легко говорить о том, что давно беспокоило».</p>
-<div class="review-author">Клиент · демонстрационный пример</div>
-</div>
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>«Хороший подход, без осуждения и лишнего давления. Рекомендую тем, кому важно быть услышанным».</p>
-<div class="review-author">Клиент · демонстрационный пример</div>
-</div>
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>«Очень понравилось общение. Получилось посмотреть на некоторые вещи совершенно по-другому».</p>
-<div class="review-author">Клиент · демонстрационный пример</div>
-</div>
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>«Благодарю за внимательность и доброжелательность. Приятно, когда тебя действительно слушают».</p>
-<div class="review-author">Клиент · демонстрационный пример</div>
-</div>
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>«Спокойный и уважительный диалог. Ничего не навязывают, дают возможность самому разобраться».</p>
-<div class="review-author">Клиент · демонстрационный пример</div>
-</div>
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>«Спасибо за уделённое время. Разговор помог мне лучше понять свои чувства и мысли».</p>
-<div class="review-author">Клиент · демонстрационный пример</div>
-</div>
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>«Очень комфортная атмосфера. Можно спокойно говорить о личном и не бояться осуждения».</p>
-<div class="review-author">Клиент · демонстрационный пример</div>
-</div>
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>«Хороший, внимательный подход. Спасибо за искреннее участие и поддержку».</p>
-<div class="review-author">Клиент · демонстрационный пример</div>
-</div>
-
-<div class="review-card">
-<div class="stars">★★★★★</div>
-<p>«Рекомендую тем, кто хочет разобраться в себе и спокойно обсудить важные жизненные вопросы».</p>
-<div class="review-author">Клиент · демонстрационный пример</div>
-</div>
-
 </div>
 </div>
 </section>
